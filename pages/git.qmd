@@ -52,6 +52,13 @@ Apply a specific commit to the current branch. (Git 2.43.0)
 git cherry-pick 1dd0d9bd9e50e41e6d9d7dfc25326155cbb77800
 ```
 
+Create an empty commit to skip GitHub Actions when pushing it together with earlier unpushed commits; `--only` excludes any staged changes. (Git 2.43.0)
+
+```bash
+git commit --allow-empty --only -m "[no ci] Skip workflows for this push"
+```
+
+
 ## Compare with another branch
 
 Count commits behind (left) and ahead (right) of `dev`. (Git 2.43.0)
