@@ -10,6 +10,7 @@ Quick command reference, organized by tool.
 - [GitHub CLI](pages/github.qmd)
 - [tar](pages/tar.qmd)
 - [rsync](pages/rsync.qmd)
+- [Condor](pages/condor.qmd)
 
 Printable one-page reference sheets (PDF link on each page).
 

@@ -20,6 +20,8 @@ website:
         text: tar
       - href: pages/rsync.qmd
         text: rsync
+      - href: pages/condor.qmd
+        text: Condor
       - text: Reference
         menu:
           - href: ref/dtypes.qmd

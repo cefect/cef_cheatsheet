@@ -1,0 +1,85 @@
+---
+title: "Condor"
+---
+
+Run these commands from a [CHTC Access Point](https://chtc.cs.wisc.edu/uw-research-computing/htc-overview/).
+The command references below use the HTCondor 26.0 manual.
+
+### Job queue
+
+List your queued jobs. ([condor_q](https://htcondor.readthedocs.io/en/26.0/man-pages/condor_q.html))
+
+```bash
+condor_q
+```
+
+Watch job status update live. ([condor_watch_q](https://htcondor.readthedocs.io/en/26.0/man-pages/condor_watch_q.html))
+
+```bash
+condor_watch_q
+```
+
+Remove all held jobs for your account and print success and failure totals. ([condor_rm](https://htcondor.readthedocs.io/en/26.0/man-pages/condor_rm.html))
+
+```bash
+condor_rm -held "$USER" -totals
+```
+
+### Staging quota
+
+Check the quota for your CHTC staging directory. ([CHTC quota guide](https://www.chtc.cs.wisc.edu/uw-research-computing/quota-request.html))
+
+```bash
+get_quotas /staging/sbryant8
+```
+
+### Node resources and slot usage
+
+Set the short name and fully qualified domain name once per shell for `btellman-jsullivangpu4000`. (Bash 5.2.21)
+
+```bash
+MACHINE_NAME="btellman-jsullivangpu4000"
+MACHINE_FQDN="btellman-jsullivangpu4000.chtc.wisc.edu"
+```
+
+Use these values to select `e4095`. (Bash 5.2.21)
+
+```bash
+MACHINE_NAME="e4095"
+MACHINE_FQDN="e4095.chtc.wisc.edu"
+```
+
+Show total and available disk in GiB for each matching slot. ([Machine ClassAd attributes](https://htcondor.readthedocs.io/en/26.0/classad-attributes/machine-classad-attributes.html))
+
+```bash
+condor_status -af Name TotalSlotDisk Disk \
+  | grep "${MACHINE_NAME}" \
+  | awk '{printf "%s  Total=%.1f GiB  Free=%.1f GiB\n", $1, $2/1048576, $3/1048576}'
+```
+
+Show CPUs and RAM in GiB for the first matching slot. ([Machine ClassAd attributes](https://htcondor.readthedocs.io/en/26.0/classad-attributes/machine-classad-attributes.html))
+
+```bash
+condor_status -af Machine Cpus Memory \
+  | grep "${MACHINE_NAME}" \
+  | head -n 1 \
+  | awk '{printf "%s  CPUs=%s  RAM=%.1f GiB\n", $1, $2, $3/1024}'
+```
+
+List slot types and GPU counts for the selected host. ([condor_status](https://htcondor.readthedocs.io/en/26.0/man-pages/condor_status.html))
+
+```bash
+condor_status -constraint "Machine == \"${MACHINE_FQDN}\"" -af Name SlotType GPUs
+```
+
+Show who is using each matching slot, along with its state and activity. ([condor_status](https://htcondor.readthedocs.io/en/26.0/man-pages/condor_status.html))
+
+```bash
+condor_status -af Name State Activity RemoteUser RemoteOwner -constraint "regexp(\"${MACHINE_NAME}\", Name)"
+```
+
+Include GPU counts in the slot usage output. ([condor_status](https://htcondor.readthedocs.io/en/26.0/man-pages/condor_status.html))
+
+```bash
+condor_status -af Name GPUs State Activity RemoteUser RemoteOwner -constraint "regexp(\"${MACHINE_NAME}\", Name)"
+```
