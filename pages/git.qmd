@@ -64,6 +64,7 @@ git commit --allow-empty --only -m "[no ci] Skip workflows for this push"
 Count commits behind (left) and ahead (right) of `dev`. (Git 2.43.0)
 
 ```bash
+git fetch origin
 git rev-list --left-right --count origin/dev...HEAD
 ```
 
