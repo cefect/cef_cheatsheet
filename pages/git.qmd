@@ -27,10 +27,10 @@ List tags with their annotation messages, newest version first. (Git 2.43.0)
 git tag -n --sort=-v:refname
 ```
 
-Restore `smk/readme_eval.md` from a remote branch into the current working tree. (Git 2.43.0)
+Restore `.gitignore` from a remote branch into the current working tree. (Git 2.43.0)
 
 ```bash
-git restore --source=remotes/origin/64-viirs-prewarp-blocks -- smk/readme_eval.md
+git restore --source=remotes/origin/dev -- .gitignore
 ```
 
 List local and remote branches. (Git 2.43.0)
