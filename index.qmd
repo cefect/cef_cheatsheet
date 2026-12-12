@@ -11,6 +11,7 @@ Quick command reference, organized by tool.
 - [tar](pages/tar.qmd)
 - [rsync](pages/rsync.qmd)
 - [Condor](pages/condor.qmd)
+- [Conda](pages/conda.qmd)
 
 Printable one-page reference sheets (PDF link on each page).
 

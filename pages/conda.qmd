@@ -1,0 +1,30 @@
+---
+title: "Conda"
+---
+
+List environments and their paths. (Conda 26.5.3)
+
+```bash
+conda env list
+```
+
+Create an environment from a YAML file, using the environment name declared in that file. (Conda 26.5.3)
+
+```bash
+conda env create --file <environment.yml>
+```
+
+Deactivate the target environment if active, then preview and remove it by name. (Conda 26.5.3)
+
+```bash
+conda deactivate
+conda env remove --name <environment_name> --dry-run
+conda env remove --name <environment_name>
+```
+
+Preview and clear cached indexes, unused packages, package archives, lock files, and logs. (Conda 26.5.3)
+
+```bash
+conda clean --all --dry-run
+conda clean --all
+```

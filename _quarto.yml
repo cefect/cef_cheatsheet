@@ -22,6 +22,8 @@ website:
         text: rsync
       - href: pages/condor.qmd
         text: Condor
+      - href: pages/conda.qmd
+        text: Conda
       - text: Reference
         menu:
           - href: ref/dtypes.qmd
