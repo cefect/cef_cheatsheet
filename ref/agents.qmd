@@ -10,7 +10,7 @@ format:
     include-in-header: landscape.typ
 ---
 
-Prices and model information verified **2026-11-24**.
+Prices and model information verified **2026-12-12**.
 
 ```{=html}
 <div class="cost-legend" aria-label="Cost scale: green is cheaper, red is more expensive">
@@ -40,6 +40,8 @@ Prices and model information verified **2026-11-24**.
 +--------------------------------+----------+------------+----------+------------+--------------+------------+
 | `gpt-6.2-astra`                | 200      | 10         | 1,000    | 80×        | 40×          | 80×        |
 +--------------------------------+----------+------------+----------+------------+--------------+------------+
+| `gpt-6.3-astra`                | 200      | 10         | 1,000    | 80×        | 40×          | 80×        |
++--------------------------------+----------+------------+----------+------------+--------------+------------+
 | `gpt-6-astra`                  | 250      | 25         | 1,250    | 100×       | 100×         | 100×       |
 +--------------------------------+----------+------------+----------+------------+--------------+------------+
 
@@ -57,8 +59,10 @@ Ratios are calculated here; credits and USD are not directly comparable.
 
 **Billing:** [Standard-speed Codex credit rates][cp]; no cache-write charge.
 API-key usage follows API pricing; credits alone do not determine included subscription usage.
-Fast: 2× credits; included usage is 2× for GPT-6.2, 2.5× for older models.
+Fast: 2× credits; included usage is 2× for GPT-6.2/6.3, 2.5× for older models.
+ChatGPT Business Fast uses Standard rates through 2026-12-31.
 GPT-6.2 Ultrafast: 6× included usage; purchased credits/PAYG 3× through 2027-02-28, then 6× from 2027-03-01 (Pacific time).
+GPT-6 Astra and GPT-6.1 Sol Ultrafast: 8× included usage, 6× credits/PAYG.
 
 :::
 
@@ -81,6 +85,8 @@ GPT-6.2 Ultrafast: 6× included usage; purchased credits/PAYG 3× through 2027-0
 +------------------------------+------------------------+----------------------------------------------------------------------------------------------------+
 | `gpt-6.2-astra`              | [2026-11-17][r62]      | “our new frontier model for your hardest projects” — [announcement][r62]                           |
 +------------------------------+------------------------+----------------------------------------------------------------------------------------------------+
+| `gpt-6.3-astra`              | [2026-12-11][r63]      | “our new flagship model for your hardest work” — [announcement][r63]                              |
++------------------------------+------------------------+----------------------------------------------------------------------------------------------------+
 | `gpt-6-astra`                | [2026-09-03][ra]       | “reasoning and computer use” — [model guide][cm]                                                   |
 +------------------------------+------------------------+----------------------------------------------------------------------------------------------------+
 
@@ -90,6 +96,7 @@ GPT-6.2 Ultrafast: 6× included usage; purchased credits/PAYG 3× through 2027-0
 
 **Sources:** [OpenAI model guide][cm], [release log][cl], and linked announcements.
 Release dates identify the initial model announcement/rollout, not later Chat releases or speed modes.
+GPT-6.3 Astra requires Codex CLI 0.177.1+ when signed in with ChatGPT ([client guide][cg]).
 
 :::
 
@@ -177,6 +184,8 @@ Fable 5.1: select `/model claude-fable-5-1` (2.1.257+).
 [rt]: https://openai.com/index/introducing-gpt-6-1-terra/
 [r61]: https://openai.com/index/introducing-gpt-6-1-sol/
 [r62]: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+[r63]: https://openai.com/index/introducing-gpt-6-3-astra/
+[cg]: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex
 [ra]: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
 [ap]: https://platform.claude.com/docs/en/about-claude/pricing
 [cc]: https://code.claude.com/docs/en/model-config

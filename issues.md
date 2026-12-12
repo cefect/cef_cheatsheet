@@ -12,6 +12,9 @@ Project issue index and concise development history.
 
 ## AGENT-001: Official model reference and refresh skill
 
+- **2026-12-12 — refreshed:** added GPT-6.3 Astra, its Codex CLI minimum, and updated speed billing notes from official sources; Claude model rates and release dates remain unchanged.
+- **Verification:** Quarto rendered both formats; PDF has two landscape Letter pages, and HTML checks passed for 45 Burn ratios, table notes, matching colors, and color endpoints.
+- **Limit:** PDF visual inspection and text extraction unavailable in this environment; `pdfinfo` and PDF inspection libraries are absent.
 - **2026-11-24 — refreshed:** [agent sheet](ref/agents.qmd) checked against linked official OpenAI and Anthropic pricing, model guides, release records, and CLI documentation.
 - **Finding:** existing token rates remain current; added linked base-model release dates, official description excerpts, pricing-column definitions, and explicit provider-specific Burn calculations.
 - **Client scope:** local Codex CLI 0.167.1 and Claude Code 2.1.269 inspected with local help; current Claude aliases require newer versions as documented in the sheet.
