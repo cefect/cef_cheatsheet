@@ -1,0 +1,14 @@
+---
+title: "VS Code"
+---
+
+## Settings
+
+`workbench.colorTheme` sets the colors of the workspace interface and the editor's syntax highlighting.
+Built-in values in VS Code 1.151.0 include `Dark Modern`, `Light Modern`, and `Dark+`.
+
+Paste this line first inside the existing `"settings"` object in your `.code-workspace` file.
+
+```jsonc
+"workbench.colorTheme": "Dark Modern",
+```

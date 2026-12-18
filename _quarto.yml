@@ -24,6 +24,8 @@ website:
         text: Condor
       - href: pages/conda.qmd
         text: Conda
+      - href: pages/vscode.qmd
+        text: VS Code
       - text: Reference
         menu:
           - href: ref/dtypes.qmd

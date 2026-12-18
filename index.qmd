@@ -12,6 +12,7 @@ Quick command reference, organized by tool.
 - [rsync](pages/rsync.qmd)
 - [Condor](pages/condor.qmd)
 - [Conda](pages/conda.qmd)
+- [VS Code](pages/vscode.qmd)
 
 Printable one-page reference sheets (PDF link on each page).
 
