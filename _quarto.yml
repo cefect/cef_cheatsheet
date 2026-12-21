@@ -40,6 +40,8 @@ website:
             text: Agents
           - href: ref/huc/index.qmd
             text: Nested HUCs
+          - href: ref/flood-metrics.qmd
+            text: Flood segmentation metrics
 
 format:
   html:
