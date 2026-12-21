@@ -1,0 +1,16 @@
+---
+pagetitle: "Flood segmentation metrics"
+format:
+  html:
+    toc: false
+  typst:
+    include-in-header: landscape.typ
+---
+
+::: {.content-visible when-format="html"}
+![](flood-metrics/flood.svg){fig-alt="Flood segmentation maps and score masks. Conservative and aggressive predictions both score 67% CSI. Precision falls from 100% to 67% while recall rises from 67% to 100%. Noise scores 20% CSI and 33% for both precision and recall."}
+:::
+
+```{=typst}
+#image("flood-metrics/flood-bw.svg", width: 100%, alt: "Flood segmentation maps and score masks")
+```
