@@ -9,6 +9,6 @@ Built-in values in VS Code 1.151.0 include `Dark Modern`, `Light Modern`, and `D
 
 Paste this line first inside the existing `"settings"` object in your `.code-workspace` file.
 
-```jsonc
+```bash
 "workbench.colorTheme": "Dark Modern",
 ```
