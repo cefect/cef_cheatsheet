@@ -1,0 +1,63 @@
+---
+title: "Slurm"
+---
+
+Run these commands on SSCC Linstat (`ssh sscc-linstat-vm`).
+
+### 1. Monitor jobs
+
+List your jobs currently visible in the queue across all states. (Slurm 25.11.0)
+
+```bash
+squeue --user="$USER" --states=all
+```
+
+Refresh the listing every five seconds and press `Ctrl+C` to stop. (Slurm 25.11.0)
+
+```bash
+squeue --user="$USER" --states=all --iterate=5
+```
+
+The `ST` column uses the codes below, as documented in `man squeue`.
+For pending jobs, `NODELIST(REASON)` shows why the job is waiting.
+
+| ST | Meaning |
+| --- | --- |
+| `PD` | Pending allocation of resources |
+| `CF` | Resources allocated and getting ready |
+| `R` | Running |
+| `CG` | Completing and cleaning up |
+| `CD` | Completed successfully |
+| `CA` | Cancelled by a user or administrator |
+| `F` | Failed with a nonzero exit code or another error |
+| `TO` | Reached its time limit |
+| `OOM` | Ran out of memory |
+| `S` | Suspended and released its CPUs |
+| `ST` | Stopped and still holding its CPUs |
+| `BF` | Failed to launch |
+| `DL` | Terminated at its deadline |
+| `NF` | Terminated because an allocated node failed |
+| `PR` | Preempted |
+| `RD` | Held because its reservation was deleted |
+| `RF` | Being requeued by the federation |
+| `RH` | Held job is being requeued |
+| `RQ` | Completing job is being requeued |
+| `RS` | About to change the size of its allocation |
+| `RV` | Sibling job removed because it started on another cluster |
+| `SI` | Receiving a signal |
+| `SE` | Requeued in a special exit state |
+| `SO` | Staging output files |
+
+### 2. Cancel jobs
+
+Cancel all jobs belonging to your account. (Slurm 25.11.0)
+
+```bash
+scancel --user="$USER"
+```
+
+Cancel one job by replacing `<job_id>` with its `JOBID` from `squeue`. (Slurm 25.11.0)
+
+```bash
+scancel "<job_id>"
+```
