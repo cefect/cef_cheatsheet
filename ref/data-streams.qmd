@@ -1,0 +1,67 @@
+---
+title: "USFloods data streams"
+format:
+  html:
+    toc: false
+  typst: default
+---
+
+::: {.content-visible when-format="html"}
+![](data-streams/streams.svg){fig-alt="Sensors, platforms, managers, typical products, resolution, CONUS revisit, query dates, optical response and coverage for MODIS, VIIRS, Sentinel-2, Landsat 5 and 7, Landsat 8 and 9, Planet Doves and Sentinel-1."}
+:::
+
+```{=typst}
+#image("data-streams/streams-bw.svg", width: 100%, alt: "Seven USFloods sensor streams")
+```
+
+```{=typst}
+#v(1fr)
+#line(length: 100%, stroke: 0.4pt + luma(150))
+#set text(size: 8pt)
+#set par(leading: 0.35em)
+```
+
+::: {.small}
+¹ **Dates** are USFloods query limits.
+Open means no upper bound.
+Landsat 5/7 uses the 1982 archive bound and ends 19 January 2024.\
+² **Bands** show peak-normalized response.
+Filled curves mark model inputs and outlines show other reflective bands.\
+³ **CONUS revisit** gives nominal opportunities before cloud and quality filtering.
+Landsat and Sentinel-1 ranges describe same-track repeat with one or two satellites.
+Sentinel-1 acquisition gaps can exceed 12 days.
+Waves use fixed examples (3 days for Sentinel-2, 8 for Landsat and 12 for Sentinel-1).\
+⁴ **Products** use nominal pixel sizes.
+MODIS GA also includes 1 km QA and geometry layers.
+VIIRS I and M denote imagery and moderate bands.
+Sentinel-1 IW GRD is radar backscatter on a 10 m grid with about 20 × 22 m spatial resolution.
+:::
+
+::: {.content-visible when-format="html"}
+## 1. Data products
+
+The optical streams provide surface reflectance, and Sentinel-1 provides radar backscatter.
+
+| Sensor | Product | Nominal pixel size | Main limitation | Documentation |
+|---|---|---|---|---|
+| MODIS | Terra/Aqua Daily Surface Reflectance (MOD09GQ, MYD09GQ and MOD09GA, MYD09GA) | 250 m (GQ), 500 m (GA SR), 1 km (GA QA and geometry) | Coarse pixels | [NASA GQ](https://ladsweb.modaps.eosdis.nasa.gov/filespec/MODIS/61/MYD09GQ), [NASA GA](https://ladsweb.modaps.eosdis.nasa.gov/filespec/MODIS/61/MYD09GA) |
+| VIIRS | Suomi NPP Daily Surface Reflectance (VNP09GA) | 500 m (I-bands), 1 km (M-bands) | Coarse pixels | [VNP09GA catalog](https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP09GA) |
+| Sentinel-2 | Harmonized Level-2A Surface Reflectance (S2_SR_HARMONIZED) | 10, 20 or 60 m by band | Gaps between passes | [Sentinel-2 catalog](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) |
+| Landsat 5 & 7 | Collection 2 Level-2 Surface Reflectance (C2 L2 SR) | 30 m | Gaps between passes | [USGS](https://www.usgs.gov/landsat-missions/landsat-surface-reflectance) |
+| Landsat 8 & 9 | Harmonized Landsat Sentinel-2, Landsat surface reflectance (HLSL30) | 30 m | Gaps between passes | [NASA HLS](https://hls.gsfc.nasa.gov/) |
+| Planet Doves | PlanetScope 4-band Ortho Analytic Surface Reflectance (PSScene, `ortho_analytic_4b_sr`) | 3 m | Licensing cost | [Planet](https://docs.planet.com/data/imagery/planetscope/) |
+| Sentinel-1 | Interferometric Wide Swath Ground Range Detected (IW GRD), VV and VH | 10 m spacing for the high-resolution product, about 20 × 22 m resolution | Gaps between passes | [Copernicus product definition](https://sentiwiki.copernicus.eu/__attachments/1673968/S1-RS-MDA-52-7440-Sentinel-1-Product-Definition-2025-2.8.pdf#page=36) |
+
+## 2. CONUS revisit
+
+| Stream | Nominal interval | Basis |
+|---|---|---|
+| MODIS and VIIRS | Daily | Daily gridded reflectance products. [NASA MODIS guide](https://www.earthdata.nasa.gov/s3fs-public/2025-04/MOD09_User_Guide_V5.pdf#page=14) and [VNP09GA catalog](https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP09GA) |
+| Sentinel-2 | 2–5 days | The two-satellite design gives a five-day same-track repeat, with opportunities about every two to three days in overlapping swaths at mid-latitudes. [Copernicus](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html) |
+| Landsat 5 & 7 and Landsat 8 & 9 | 8–16 days | Each satellite repeats a path every 16 days, with an eight-day offset when both satellites in the pair are imaging. Adjacent paths can give additional views. [USGS Landsat 5/7](https://pubs.usgs.gov/fs/2005/3130/FS-2005-3130.pdf#page=3) and [USGS Landsat 8/9](https://landsat.usgs.gov/landsat_acq) |
+| PlanetScope | Near daily | Dove fleet land imaging after full deployment. [Planet](https://docs.planet.com/data/imagery/planetscope/) |
+| Sentinel-1 | 6–12 days | Six-day same-track repeat where both satellites acquire and 12 days with a single satellite. Actual IW GRD intervals depend on the location and acquisition schedule. [Copernicus mission](https://sentiwiki.copernicus.eu/web/s1-applications) and [observation scenarios](https://sentinels.copernicus.eu/copernicus/sentinel-1/acquisition-plans/observation-scenario-archive) |
+
+These are planning intervals.
+Actual usable revisit depends on location, acquisition schedules, constellation history and quality filtering.
+:::

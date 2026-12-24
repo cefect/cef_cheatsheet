@@ -44,6 +44,8 @@ website:
             text: Nested HUCs
           - href: ref/flood-metrics.qmd
             text: Flood segmentation metrics
+          - href: ref/data-streams.qmd
+            text: USFloods data streams
 
 format:
   html:
